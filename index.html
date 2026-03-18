@@ -1,0 +1,229 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Overline — AI for Independent Insurance Agencies</title>
+  <meta name="description" content="We help independent P&C agencies increase operational efficiency and enterprise value. Former PE, Stanford AI team.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <style>
+    *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+    :root {
+      --bg: #0a0a0f;
+      --bg-card: #13131b;
+      --border: #1e1e2e;
+      --text: #e8e8ed;
+      --text-dim: #9494a8;
+      --text-muted: #5c5c72;
+      --accent: #3b82f6;
+      --accent-dim: #2563eb;
+      --purple: #8b5cf6;
+      --green: #22c55e;
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: 'Inter', -apple-system, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 24px;
+      overflow-x: hidden;
+    }
+
+    /* Subtle grid bg */
+    body::before {
+      content: '';
+      position: fixed;
+      inset: 0;
+      background-image:
+        linear-gradient(rgba(59,130,246,0.03) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(59,130,246,0.03) 1px, transparent 1px);
+      background-size: 60px 60px;
+      pointer-events: none;
+    }
+
+    /* Glow */
+    body::after {
+      content: '';
+      position: fixed;
+      width: 600px; height: 600px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(59,130,246,0.07), transparent 70%);
+      top: -200px; right: -100px;
+      filter: blur(80px);
+      pointer-events: none;
+    }
+
+    .page {
+      position: relative;
+      z-index: 1;
+      max-width: 620px;
+      width: 100%;
+      text-align: center;
+    }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 6px 16px;
+      border-radius: 100px;
+      background: rgba(59,130,246,0.08);
+      border: 1px solid rgba(59,130,246,0.15);
+      font-size: 0.75rem;
+      font-weight: 500;
+      color: var(--accent);
+      font-family: 'JetBrains Mono', monospace;
+      margin-bottom: 32px;
+    }
+    .badge::before {
+      content: '';
+      width: 6px; height: 6px;
+      border-radius: 50%;
+      background: var(--green);
+      box-shadow: 0 0 8px var(--green);
+      animation: pulse 2s ease-in-out infinite;
+    }
+    @keyframes pulse {
+      0%, 100% { opacity: 1; }
+      50% { opacity: 0.4; }
+    }
+
+    h1 {
+      font-size: clamp(2.2rem, 5vw, 3.2rem);
+      font-weight: 700;
+      letter-spacing: -0.03em;
+      line-height: 1.1;
+      margin-bottom: 20px;
+    }
+    h1 .highlight {
+      background: linear-gradient(135deg, var(--accent), var(--purple));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+
+    .subtitle {
+      font-size: 1.1rem;
+      color: var(--text-dim);
+      line-height: 1.7;
+      margin-bottom: 40px;
+    }
+
+    .who {
+      font-size: 0.95rem;
+      color: var(--text-dim);
+      line-height: 1.7;
+      margin-bottom: 40px;
+    }
+
+    .cta-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 16px 40px;
+      border-radius: 10px;
+      font-size: 1rem;
+      font-weight: 600;
+      text-decoration: none;
+      background: var(--accent);
+      color: #fff;
+      box-shadow: 0 0 24px rgba(59,130,246,0.3);
+      transition: all 0.25s;
+      margin-bottom: 16px;
+    }
+    .cta-btn:hover {
+      background: var(--accent-dim);
+      box-shadow: 0 0 36px rgba(59,130,246,0.45);
+      transform: translateY(-2px);
+    }
+
+    .cta-note {
+      font-size: 0.825rem;
+      color: var(--text-muted);
+      margin-bottom: 56px;
+    }
+
+    /* Stats row */
+    .stats {
+      display: flex;
+      justify-content: center;
+      gap: 40px;
+      flex-wrap: wrap;
+      padding-top: 48px;
+      border-top: 1px solid var(--border);
+    }
+    .stat {
+      text-align: center;
+    }
+    .stat-num {
+      font-size: 1.5rem;
+      font-weight: 700;
+      font-family: 'JetBrains Mono', monospace;
+      color: var(--accent);
+    }
+    .stat-label {
+      font-size: 0.75rem;
+      color: var(--text-muted);
+      margin-top: 2px;
+    }
+
+    /* Footer */
+    .foot {
+      margin-top: 56px;
+      font-size: 0.8rem;
+      color: var(--text-muted);
+    }
+    .foot a {
+      color: var(--text-dim);
+      text-decoration: none;
+    }
+    .foot a:hover { color: var(--text); }
+
+    @media (max-width: 480px) {
+      .stats { gap: 24px; }
+    }
+  </style>
+</head>
+<body>
+
+<div class="page">
+  <div class="badge">FORMER PE + STANFORD AI</div>
+
+  <h1><span class="highlight">AI-powered</span> efficiency for independent P&C agencies</h1>
+
+  <p class="subtitle">Former PE, now Stanford AI. We help agencies find margin leakage and fix it &mdash; so every dollar saved is worth 10&ndash;12x at exit.</p>
+
+  <a href="https://calendar.app.google/USFf9W3kB1qWVzd49" class="cta-btn">Book a Free Audit &rarr;</a>
+  <p class="cta-note">10 minutes. No pitch. Just data on where your agency stands.</p>
+
+  <div class="stats">
+    <div class="stat">
+      <div class="stat-num">10-12x</div>
+      <div class="stat-label">current P&C EBITDA multiples</div>
+    </div>
+    <div class="stat">
+      <div class="stat-num">$180K</div>
+      <div class="stat-label">avg. annual drag we find</div>
+    </div>
+    <div class="stat">
+      <div class="stat-num">$300M+</div>
+      <div class="stat-label">enterprise value unlocked</div>
+    </div>
+  </div>
+
+  <p class="foot">&copy; 2026 Overline AI &nbsp;&middot;&nbsp; <a href="mailto:sam@overlineai.com">sam@overlineai.com</a></p>
+</div>
+
+</body>
+</html>
